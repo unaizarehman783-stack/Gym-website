@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaWeb — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a0e1a;
+      --gold: #d4a843;
+      --gold-light: #f0c96a;
+      --white: #f5f0e8;
+      --mid: #1a2035;
+    }
+    body { background: var(--navy); color: var(--white); font-family: 'DM Sans', sans-serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,14,26,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+    }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--gold); letter-spacing: 3px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; padding: 0 5%; gap: 4rem; padding-top: 64px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; right: -10%; top: -20%;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+    }
+    .hero-tag { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1.2rem; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem,8vw,7rem);
+      line-height: 0.95; letter-spacing: 2px; color: var(--white); }
+    .hero-title span { color: var(--gold); }
+    .hero-desc { margin-top: 1.5rem; font-size: 1.05rem; line-height: 1.7; opacity: 0.7; max-width: 420px; }
+    .hero-btns { margin-top: 2.5rem; display: flex; gap: 1rem; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy); padding: 0.85rem 2.2rem;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1.5px solid rgba(212,168,67,0.4); color: var(--white); padding: 0.85rem 2.2rem;
+      font-weight: 500; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px; transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      animation: fadeUp 0.9s ease both;
+    }
+    .card-tile {
+      background: var(--mid); border-radius: 4px; padding: 2rem 1.5rem;
+      border: 1px solid rgba(212,168,67,0.1); transition: border-color 0.3s, transform 0.3s;
+    }
+    .card-tile:hover { border-color: rgba(212,168,67,0.4); transform: translateY(-4px); }
+    .card-tile:nth-child(2) { margin-top: 1.5rem; }
+    .card-tile:nth-child(4) { margin-top: -1.5rem; }
+    .tile-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .tile-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px; color: var(--gold); }
+    .tile-desc { font-size: 0.82rem; opacity: 0.6; margin-top: 0.3rem; line-height: 1.5; }
+
+    /* STATS */
+    .stats { background: var(--mid); padding: 4rem 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--gold); }
+    .stat-label { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; }
+
+    /* FEATURES */
+    .features { padding: 6rem 5%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem,5vw,4rem); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 2rem; margin-top: 3rem; }
+    .feature-card {
+      padding: 2rem; border: 1px solid rgba(212,168,67,0.12); border-radius: 4px;
+      position: relative; overflow: hidden; transition: border-color 0.3s;
+    }
+    .feature-card::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 100%; background: var(--gold); opacity: 0; transition: opacity 0.3s; }
+    .feature-card:hover { border-color: rgba(212,168,67,0.35); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .feature-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px; }
+    .feature-text { font-size: 0.88rem; opacity: 0.65; line-height: 1.6; margin-top: 0.5rem; }
+
+    /* FOOTER */
+    footer { background: #060810; padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(212,168,67,0.1); }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); letter-spacing: 3px; }
+    .footer-text { font-size: 0.8rem; opacity: 0.4; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-left { animation: fadeUp 0.8s ease both; }
+    .hero-visual { animation: fadeUp 0.9s 0.15s ease both; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NEXAWEB</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">✦ Welcome to NexaWeb</div>
+      <h1 class="hero-title">Build.<br><span>Launch.</span><br>Grow.</h1>
+      <p class="hero-desc">A full-stack web experience showcasing the power of Flask and modern front-end design. Explore pages built with precision and creativity.</p>
+      <div class="hero-btns">
+        <a href="/services" class="btn-primary">Explore Services</a>
+        <a href="/about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-tile">
+        <div class="tile-icon">⚡</div>
+        <div class="tile-label">Fast</div>
+        <div class="tile-desc">Optimized performance on every page load</div>
+      </div>
+      <div class="card-tile">
+        <div class="tile-icon">🎨</div>
+        <div class="tile-label">Design</div>
+        <div class="tile-desc">Unique visual identity per page</div>
+      </div>
+      <div class="card-tile">
+        <div class="tile-icon">🔒</div>
+        <div class="tile-label">Secure</div>
+        <div class="tile-desc">Validated forms and safe routing</div>
+      </div>
+      <div class="card-tile">
+        <div class="tile-icon">🐍</div>
+        <div class="tile-label">Flask</div>
+        <div class="tile-desc">Python backend powering all routes</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Pages Built</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Responsive</div></div>
+    <div class="stat-item"><div class="stat-num">Flask</div><div class="stat-label">Backend</div></div>
+    <div class="stat-item"><div class="stat-num">SE-105L</div><div class="stat-label">Project</div></div>
+  </div>
+
+  <section class="features">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Core Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗂️</div>
+        <div class="feature-title">Organized Structure</div>
+        <div class="feature-text">Flask's templates/ and static/ folder conventions for clean, maintainable code.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">Form Validation</div>
+        <div class="feature-text">Contact, login, and register forms all include server-side validation with flash messages.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖼️</div>
+        <div class="feature-title">Visual Gallery</div>
+        <div class="feature-text">A curated grid gallery with hover effects and thematic imagery.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Simulated Auth</div>
+        <div class="feature-text">Login and registration workflows demonstrated without a live database.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">NEXAWEB</div>
+    <div class="footer-text">SE-105L Introduction to Computing — SSUET/QR/114</div>
+    <div class="footer-text">© 2024 NexaWeb Project</div>
+  </footer>
+</body>
+</html>

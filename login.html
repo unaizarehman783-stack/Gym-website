@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaWeb — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0a0a0f; --card: #111118; --border: #222230; --blue: #2563eb; --blue-light: #3b82f6; --white: #f0f0ff; --muted: #4a4a6a; }
+    body { background: var(--bg); color: var(--white); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; display: grid; grid-template-rows: 64px 1fr auto; }
+
+    nav {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 0 5%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'IBM Plex Mono', monospace; font-size: 1.2rem; color: var(--blue-light); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; font-family: 'IBM Plex Mono', monospace; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+
+    /* MAIN */
+    main { display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; }
+    .login-wrapper { width: 100%; max-width: 420px; }
+
+    /* TERMINAL HEADER */
+    .terminal-bar {
+      background: var(--border); border-radius: 8px 8px 0 0; padding: 0.6rem 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.red { background: #ff5f57; }
+    .dot.yellow { background: #febc2e; }
+    .dot.green { background: #28c840; }
+    .terminal-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-left: 0.5rem; }
+
+    .login-card {
+      background: var(--card); border: 1px solid var(--border); border-top: none;
+      border-radius: 0 0 8px 8px; padding: 2.5rem;
+    }
+
+    .prompt { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--blue-light); margin-bottom: 0.3rem; }
+    .card-title { font-size: 1.8rem; font-weight: 600; color: var(--white); }
+    .card-sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.8rem 0; }
+
+    /* FLASH */
+    .flash-list { margin-bottom: 1.2rem; }
+    .flash { padding: 0.7rem 1rem; border-radius: 4px; font-size: 0.85rem; font-family: 'IBM Plex Mono', monospace; }
+    .flash.error { background: rgba(220,38,38,0.1); color: #f87171; border: 1px solid rgba(220,38,38,0.2); }
+    .flash.success { background: rgba(37,99,235,0.1); color: var(--blue-light); border: 1px solid rgba(37,99,235,0.2); }
+
+    /* FORM */
+    .form-group { margin-bottom: 1.3rem; }
+    label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 1px; }
+    input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+      padding: 0.8rem 1rem; font-size: 0.95rem; font-family: 'IBM Plex Sans', sans-serif; color: var(--white);
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+    input::placeholder { color: var(--muted); }
+
+    .btn-login {
+      width: 100%; background: var(--blue); color: white; border: none;
+      padding: 0.9rem; border-radius: 4px; font-size: 0.95rem; font-weight: 600;
+      font-family: 'IBM Plex Sans', sans-serif; cursor: pointer; transition: background 0.2s;
+      margin-top: 0.5rem; letter-spacing: 0.5px;
+    }
+    .btn-login:hover { background: var(--blue-light); }
+
+    .form-footer { margin-top: 1.5rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .form-footer a { color: var(--blue-light); text-decoration: none; transition: color 0.2s; }
+    .form-footer a:hover { color: white; }
+
+    .code-snippet { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1rem; margin-top: 2rem; }
+    .code-line { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+    .code-line .kw { color: #7dd3fc; }
+    .code-line .fn { color: #86efac; }
+    .code-line .str { color: #fca5a5; }
+
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 1.2rem 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-text { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">nexaweb_</div>
+    <ul class="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="about.html">about</a></li>
+      <li><a href="services.html">services</a></li>
+      <li><a href="gallery.html">gallery</a></li>
+      <li><a href="contact.html">contact</a></li>
+      <li><a href="login.html" class="active">login</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="login-wrapper">
+      <div class="terminal-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="terminal-title">nexaweb — auth — bash</div>
+      </div>
+      <div class="login-card">
+        <div class="prompt">login.py --user</div>
+        <div class="card-title">Sign In</div>
+        <div class="card-sub">Access your NexaWeb account</div>
+        <hr class="divider">
+
+
+
+        <form method="POST" action="/login">
+          <div class="form-group">
+            <label>USERNAME</label>
+            <input type="text" name="username" placeholder="your_username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label>PASSWORD</label>
+            <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-login">Login →</button>
+        </form>
+
+        <div class="form-footer">
+          No account? <a href="/register">Register here</a> &nbsp;|&nbsp; <a href="/">Back to Home</a>
+        </div>
+
+        <div class="code-snippet">
+          <div class="code-line"><span class="kw">@app</span>.<span class="fn">route</span>(<span class="str">'/login'</span>, methods=[<span class="str">'GET','POST'</span>])</div>
+          <div class="code-line"><span class="kw">def</span> <span class="fn">login</span>(): <span style="color:#6b7280"># Flask route handler</span></div>
+          <div class="code-line">&nbsp;&nbsp;<span class="kw">return</span> render_template(<span class="str">'login.html'</span>)</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-text">nexaweb@ssuet:~$ _</div>
+    <div class="footer-text">SE-105L — SSUET/QR/114</div>
+    <div class="footer-text">© 2024 NexaWeb</div>
+  </footer>
+</body>
+</html>

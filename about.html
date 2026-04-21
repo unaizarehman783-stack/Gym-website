@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaWeb — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --cream: #faf6ef; --terra: #b85042; --dark: #2b1f1c; --warm: #e8ddd0; --mid: #8b6a60; }
+    body { background: var(--cream); color: var(--dark); font-family: 'Source Sans 3', sans-serif; }
+
+    nav {
+      background: var(--dark); padding: 0 5%; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--cream); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(250,246,239,0.65); text-decoration: none; font-size: 0.9rem; font-weight: 400; transition: color 0.2s; letter-spacing: 0.5px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--terra); }
+
+    /* HERO HEADER */
+    .page-hero {
+      background: var(--dark); padding: 5rem 5% 4rem;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: end;
+    }
+    .page-eyebrow { font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase; color: var(--terra); margin-bottom: 1rem; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem,6vw,5.5rem); color: var(--cream); line-height: 1.05; }
+    .page-title em { color: var(--terra); font-style: italic; }
+    .hero-aside { border-left: 2px solid var(--terra); padding-left: 2rem; }
+    .hero-aside p { font-size: 1rem; line-height: 1.75; color: rgba(250,246,239,0.7); }
+
+    /* MISSION */
+    .mission { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+    .mission-img {
+      background: linear-gradient(135deg, #b85042 0%, #8b3028 50%, #5a1e18 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 8rem;
+      position: relative; overflow: hidden;
+    }
+    .mission-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px);
+    }
+    .mission-text { background: var(--warm); padding: 4rem; display: flex; flex-direction: column; justify-content: center; }
+    .mission-text h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 1.2rem; }
+    .mission-text p { font-size: 1rem; line-height: 1.75; color: var(--mid); }
+
+    /* TEAM */
+    .team-section { padding: 6rem 5%; }
+    .section-header { display: flex; align-items: baseline; gap: 2rem; margin-bottom: 3rem; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+    .section-header .rule { flex: 1; height: 1px; background: var(--terra); opacity: 0.3; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    .team-card { background: white; border-radius: 2px; overflow: hidden; box-shadow: 0 4px 24px rgba(43,31,28,0.08); transition: transform 0.3s; }
+    .team-card:hover { transform: translateY(-6px); }
+    .team-avatar {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .team-avatar.a1 { background: linear-gradient(135deg, #b85042, #e8706a); }
+    .team-avatar.a2 { background: linear-gradient(135deg, #5a7d7c, #82b2b1); }
+    .team-avatar.a3 { background: linear-gradient(135deg, #7c6b52, #b39878); }
+    .team-info { padding: 1.5rem; }
+    .team-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .team-role { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--terra); margin-top: 0.3rem; }
+    .team-bio { font-size: 0.9rem; line-height: 1.6; color: var(--mid); margin-top: 0.8rem; }
+
+    /* VALUES */
+    .values { background: var(--dark); padding: 5rem 5%; }
+    .values h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--cream); text-align: center; margin-bottom: 3rem; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 2rem; }
+    .value-item { text-align: center; }
+    .value-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--terra); font-style: italic; }
+    .value-label { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(250,246,239,0.5); margin-top: 0.3rem; }
+
+    footer { background: #1a120f; padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream); }
+    .footer-text { font-size: 0.8rem; color: rgba(250,246,239,0.35); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NexaWeb</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <div class="page-eyebrow">Our Story</div>
+      <h1 class="page-title">About <em>Us</em></h1>
+    </div>
+    <div class="hero-aside">
+      <p>NexaWeb is a student-built showcase project for SE-105L at SSUET, demonstrating how Flask can power a beautiful, multi-page web application with a distinct visual personality.</p>
+    </div>
+  </div>
+
+  <div class="mission">
+    <div class="mission-img">🌐</div>
+    <div class="mission-text">
+      <h2>Our Mission</h2>
+      <p>We set out to prove that academic web projects don't have to be bland. By combining Flask's routing simplicity with thoughtful visual design, NexaWeb brings each page to life with its own aesthetic identity — while sharing a unified brand.</p>
+      <p style="margin-top:1rem;">From the dark gold-accented home page to this warm editorial about section, every view was crafted with intention.</p>
+    </div>
+  </div>
+
+  <section class="team-section">
+    <div class="section-header">
+      <h2>Meet the Team</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar a1">👩‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Ayesha Raza</div>
+          <div class="team-role">Lead Developer</div>
+          <div class="team-bio">Handles Flask routing, Jinja2 templates, and overall project architecture.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar a2">👨‍🎨</div>
+        <div class="team-info">
+          <div class="team-name">Omar Siddiqui</div>
+          <div class="team-role">UI Designer</div>
+          <div class="team-bio">Crafts the visual identity and CSS for each unique page style.</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar a3">👩‍📊</div>
+        <div class="team-info">
+          <div class="team-name">Sana Malik</div>
+          <div class="team-role">Content & QA</div>
+          <div class="team-bio">Writes content, tests form validation, and prepares the presentation slides.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <h2>By the Numbers</h2>
+    <div class="values-grid">
+      <div class="value-item"><div class="value-num">7</div><div class="value-label">Unique Pages</div></div>
+      <div class="value-item"><div class="value-num">7</div><div class="value-label">Flask Routes</div></div>
+      <div class="value-item"><div class="value-num">3</div><div class="value-label">Team Members</div></div>
+      <div class="value-item"><div class="value-num">∞</div><div class="value-label">Creativity</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">NexaWeb</div>
+    <div class="footer-text">SE-105L — SSUET/QR/114</div>
+    <div class="footer-text">© 2024 NexaWeb Project</div>
+  </footer>
+</body>
+</html>

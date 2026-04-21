@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaWeb — Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --teal: #028090; --teal-light: #02c39a; --dark: #0d1b2a; --light: #f0fafa; --mid: #e2f2f5; --txt: #1a3a40; }
+    body { background: var(--light); color: var(--txt); font-family: 'Sora', sans-serif; }
+
+    nav {
+      background: var(--dark); height: 64px; padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--teal-light); letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(240,250,250,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--teal-light); }
+
+    /* HEADER */
+    .page-header { background: var(--dark); padding: 5rem 5% 3rem; text-align: center; }
+    .badge { display: inline-block; background: rgba(2,195,154,0.12); color: var(--teal-light); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid rgba(2,195,154,0.25); margin-bottom: 1.2rem; }
+    .page-header h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: white; }
+    .page-header p { max-width: 540px; margin: 1rem auto 0; font-size: 1rem; line-height: 1.7; color: rgba(240,250,250,0.6); }
+
+    /* SERVICES GRID */
+    .services { padding: 5rem 5%; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: white; border-radius: 12px; padding: 2.5rem;
+      border: 1.5px solid var(--mid); transition: all 0.3s; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-light)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+    .service-card:hover { border-color: var(--teal); box-shadow: 0 12px 40px rgba(2,128,144,0.12); transform: translateY(-4px); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .card-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .card-badge { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: 0.5rem; }
+    .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; }
+    .card-desc { font-size: 0.9rem; line-height: 1.65; color: #5a7a80; margin-top: 0.7rem; }
+    .card-features { margin-top: 1.2rem; list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .card-features li { font-size: 0.83rem; color: #5a7a80; display: flex; gap: 0.5rem; align-items: center; }
+    .card-features li::before { content: '✓'; color: var(--teal-light); font-weight: 700; }
+
+    /* TABLE */
+    .table-section { padding: 0 5% 5rem; }
+    .table-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(2,128,144,0.08); }
+    thead { background: var(--dark); color: white; }
+    thead th { padding: 1rem 1.5rem; text-align: left; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+    tbody tr { border-bottom: 1px solid var(--mid); transition: background 0.2s; }
+    tbody tr:hover { background: var(--light); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 1rem 1.5rem; font-size: 0.9rem; color: #3a5a60; }
+    .price { color: var(--teal); font-weight: 600; font-family: 'Space Grotesk', sans-serif; }
+    .status { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .status.active { background: rgba(2,195,154,0.12); color: var(--teal-light); }
+    .status.popular { background: rgba(2,128,144,0.12); color: var(--teal); }
+
+    footer { background: var(--dark); padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Space Grotesk', sans-serif; color: var(--teal-light); font-weight: 700; }
+    .footer-text { font-size: 0.8rem; color: rgba(240,250,250,0.35); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NexaWeb</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="badge">What We Do</div>
+    <h1>Our Services</h1>
+    <p>From design to deployment, we offer comprehensive web solutions built on modern technologies.</p>
+  </div>
+
+  <section class="services">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="card-icon">🎨</div>
+        <div class="card-badge">Design</div>
+        <div class="card-title">UI/UX Design</div>
+        <div class="card-desc">Beautiful, user-centered interfaces crafted with attention to every detail and interaction.</div>
+        <ul class="card-features">
+          <li>Wireframing & prototyping</li>
+          <li>Responsive design systems</li>
+          <li>Accessibility compliance</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🐍</div>
+        <div class="card-badge">Backend</div>
+        <div class="card-title">Flask Development</div>
+        <div class="card-desc">Robust Python backends using Flask — clean routes, Jinja2 templates, and RESTful APIs.</div>
+        <ul class="card-features">
+          <li>Route & blueprint architecture</li>
+          <li>Template rendering</li>
+          <li>Form handling & validation</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🗄️</div>
+        <div class="card-badge">Data</div>
+        <div class="card-title">Database Integration</div>
+        <div class="card-desc">Connect your Flask app to SQLite, PostgreSQL, or MySQL with SQLAlchemy ORM.</div>
+        <ul class="card-features">
+          <li>Schema design & migrations</li>
+          <li>CRUD operations</li>
+          <li>Data modeling</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🔐</div>
+        <div class="card-badge">Security</div>
+        <div class="card-title">Authentication System</div>
+        <div class="card-desc">Secure user login, registration, and session management using Flask-Login.</div>
+        <ul class="card-features">
+          <li>Password hashing (bcrypt)</li>
+          <li>Session management</li>
+          <li>Role-based access control</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">🚀</div>
+        <div class="card-badge">Deployment</div>
+        <div class="card-title">Cloud Deployment</div>
+        <div class="card-desc">Deploy your Flask app to Heroku, AWS, or a VPS with WSGI and Nginx configuration.</div>
+        <ul class="card-features">
+          <li>Gunicorn / uWSGI setup</li>
+          <li>Domain & SSL configuration</li>
+          <li>CI/CD pipelines</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="card-icon">📊</div>
+        <div class="card-badge">Analytics</div>
+        <div class="card-title">Data Visualization</div>
+        <div class="card-desc">Integrate Chart.js or Plotly to turn your data into stunning visual dashboards.</div>
+        <ul class="card-features">
+          <li>Interactive charts</li>
+          <li>Real-time data updates</li>
+          <li>Export to PDF/CSV</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <h2>Service Pricing Overview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Description</th>
+          <th>Duration</th>
+          <th>Price</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>UI/UX Design</td><td>Full interface design package</td><td>2–3 weeks</td><td class="price">$500</td><td><span class="status active">Available</span></td></tr>
+        <tr><td>Flask Development</td><td>Backend with routing & templates</td><td>3–4 weeks</td><td class="price">$800</td><td><span class="status popular">Popular</span></td></tr>
+        <tr><td>Database Integration</td><td>SQLAlchemy + schema design</td><td>1–2 weeks</td><td class="price">$300</td><td><span class="status active">Available</span></td></tr>
+        <tr><td>Authentication System</td><td>Login, register, session mgmt</td><td>1 week</td><td class="price">$250</td><td><span class="status popular">Popular</span></td></tr>
+        <tr><td>Cloud Deployment</td><td>Heroku / AWS + SSL setup</td><td>3–5 days</td><td class="price">$200</td><td><span class="status active">Available</span></td></tr>
+        <tr><td>Data Visualization</td><td>Charts & dashboard components</td><td>2 weeks</td><td class="price">$450</td><td><span class="status active">Available</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="footer-logo">NexaWeb</div>
+    <div class="footer-text">SE-105L — SSUET/QR/114</div>
+    <div class="footer-text">© 2024 NexaWeb Project</div>
+  </footer>
+</body>
+</html>
